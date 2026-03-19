@@ -1,0 +1,1908 @@
+/*
+style.css - Global stilmall (CSS Grid och responsiv)
+Bakgrundsfärg: #FFFDFA
+Typsnitt:
+- Rubriker: Abril Fatface
+- Underrubriker: Adamina
+- Brödtext: Times New Roman
+(Laddar google fonts i <head>)
+*/
+
+/* ---------- Reset / bas ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Adamina&display=swap');
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+/* ===============================
+   Färger
+   =============================== */
+  --bg: #FFFDFA;
+  --text: #111;
+  --search-bg: #D9D9D9;
+  --border: #111;
+  --border-soft: #d6d6d6;
+
+  --buttons-red: #C80606;
+  --buttons-softred: #E99A98;
+
+  --recipecard-bg: #F5EAD9;
+  --recipe-header-text: #B5DFE7;
+  --footer-bg: #666;
+  --footer-text: #fff;
+  --footer-icon: #FFE8C3;
+
+  --radius-lg: 18px;
+  --radius-md: 14px;
+
+  --container: 1600px;
+  --pad-x: 24px;
+}
+
+html {
+  font-size: 20px;
+}
+
+/* ===============================
+   Grund
+   =============================== */
+
+body {
+  margin: 0;
+  background-color: var(--bg);        /* #FFFDFA */
+  color: var(--text);                 /* #111 */
+  font-family: "Times New Roman", Times, serif;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===============================
+   Typografi
+   =============================== */
+
+h1 {
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+}
+
+h2{
+  font-family: "Adamina", serif;
+  font-weight: 400;
+  font-size: 25px;
+}
+
+h3{
+  font-family: "Adamina", serif;
+  font-weight: 400;
+  font-size: 10px;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+/* ===============================
+   Header
+   =============================== */
+
+.site-header {
+  background-color: var(--bg);
+}
+
+.header-inner {
+  display: grid;
+    grid-template-columns: 1fr auto 1fr; 
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px var(--pad-x);
+    
+}
+
+.logo{
+  align-self: center;
+  margin-top: 8px;
+}
+
+.logo img{
+  height: 70px;
+  width: auto;
+}
+
+/* ===============================
+   Sökfält
+   =============================== */
+  .search{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* själva sökrutan */
+.search input{
+  width: 320px;                 
+  height: 42px;
+  padding: 0 16px;
+  border: 0;
+  outline: none;
+  border-radius: 999px;
+  background: var(--search-bg); 
+  color: var(--text);
+  font-family: "Times New Roman", serif;
+  font-size: 1rem;
+}
+
+/* rosa knappen med ikon */
+.search button{
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--buttons-softred); 
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* ikon i knappen */
+.search button img{
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.search button{
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* ===============================
+   Scroll to top botton
+   =============================== */
+
+   #top-btn{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: var(--buttons-red);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+
+/* ===============================
+   Navigation
+   =============================== */
+
+.site-nav{position: relative; z-index: 1000; overflow: visible;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.site-nav > ul{
+  max-width: var(--container);
+  margin: 0 auto;
+  margin-bottom: 0;
+  padding: 2px var(--pad-x);
+  list-style: none;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-nav a{
+  text-decoration: none;
+  color: var(--text);
+  display: inline-block;
+  padding: 2px 10px;
+}
+
+.site-nav > ul > li > a{
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+}
+
+.site-nav > ul > li > .nav-label{
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+}
+
+
+/* gör att dropdownen kan positioneras relativt “Recept” */
+.has-submenu{
+  position: relative;
+}
+
+.has-submenu > a{
+  display: block;
+}
+
+/* dropdown: ligger över innehåll*/
+.submenu{
+  position: absolute;
+  left: 0;
+  top: 100%;       
+  margin: 0;       
+  z-index: 9999;
+
+  display: none;
+  list-style: none;       
+  padding: 10px 14px;
+
+  background: var(--buttons-softred);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 160px;
+}
+
+.submenu a{
+  font-family: "Adamina", serif;  
+  font-size: 1.1rem;              
+  padding: 10px 8px;              
+  display: block;
+  color: var(--text);
+}
+
+.has-submenu:hover .submenu,
+.submenu:hover{
+  display: block;
+}
+
+.site-nav a.active{
+  color: var(--buttons-red);
+  text-decoration: underline;
+}
+/* ===============================
+   Startsida (Index)
+   =============================== */
+
+.site-main {
+  margin: 0;
+  padding: 0;
+}
+
+.site-main h3 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.site-main p {
+  margin-top: 0;
+}
+
+
+.intro {
+  padding-top: 0px;
+  margin-top: 2px;
+  text-align: center;
+}
+
+.hero{
+  position: relative;
+  max-width: 100%;
+  margin: 0;
+  margin-bottom: 0;
+}
+
+.hero img{
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  display: block;
+}
+
+/* pilar */
+.hero-arrow{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.7);
+  border: none;
+  font-size: 2rem;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.hero-arrow.left{ left: 10px; }
+.hero-arrow.right{ right: 10px; }
+
+.home-recipes{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 26px var(--pad-x) 8px;
+}
+
+/* Röd “banner”-rubrik */
+.section-banner{
+  background: var(--buttons-softred);
+  border-radius: var(--radius-lg);
+  text-align: center;
+
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 2rem;
+
+  padding: 12px 16px;
+  
+}
+
+/* lite extra luft mellan sektionerna */
+.section-banner--space{
+  margin-top: 18px;
+}
+
+/* Grid med 4 kort */
+.cards-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 34px;
+  align-items: start;
+  margin-bottom: 6px;
+}
+
+.recipe-card{
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Hover-effekt */
+.recipe-card:hover {
+  transform: translateY(-4px);
+}
+
+.recipe-card:hover img {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* Bild */
+.recipe-img{
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.recipe-card .recipe-title{
+  margin: 10px 0 0 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1rem;
+}
+
+.recipe-card img{
+  transition: transform 0.25s ease;
+}
+
+/* ===============================
+   Bakverk - Kategorisida
+   =============================== */
+
+/* hero wrapper */
+.category-hero{
+  margin-bottom: 20px;
+}
+
+/* röda bandet högst upp */
+.category-hero-bar{
+  background: var(--buttons-softred);
+  padding: 10px 0;
+  text-align: center;
+}
+
+/* Rubrik */
+.category-hero-bar h1{
+  margin: 0;
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+/* Text */
+.category-hero-text{
+  text-align: center;
+  margin: 12px 0 20px;
+  font-family: "Times New Roman", serif;
+}
+
+/* Grid med kategorier */
+.category-grid {
+  max-width: var(--container);
+  margin: 0 auto 40px;
+  padding: 0 var(--pad-x);
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+/* Kort */
+.category-card {
+  text-decoration: none;
+  color: var(--text);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.category-card p {
+  margin-top: 8px;
+  font-family: "Times New Roman", serif;
+}
+
+/* Bilder */
+.category-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+/* Hover-effekt */
+.category-card:hover {
+  transform: translateY(-4px);
+}
+
+.category-card:hover img {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+
+/* ===============================
+   Receptsida – Cookies
+   =============================== */
+
+  /* Hero wrapper */
+.cookies-hero{
+  margin-bottom: 0px;
+}
+
+/* Blåa bandet */
+.cookies-hero-bar{
+  background-color: var(--recipe-header-text);
+  padding: 0px 0;
+  text-align: center;
+}
+
+/* Rubrik */
+.cookies-hero-bar h1{
+  margin: 0;
+  font-family: "Abril Fatface", serif;
+  font-size: 2.2rem;
+}
+
+/* Stor bild full bredd */
+.recipe-hero{
+  width: 100%;
+}
+
+.recipe-hero img{
+  width: 100%;
+  height: 650px;          
+  object-fit: cover;
+  display: block;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Infobar under bilden */
+.recipe-infobar{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 14px var(--pad-x);
+
+  display: grid;
+  grid-template-columns: 1.2fr 1.6fr 1.1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+/* Vänster */
+.breadcrumb{
+  margin: 0 0 10px 0;
+  font-size: 0.9rem;
+  font-family: "Times New Roman", serif;
+}
+
+.breadcrumb a{
+  color: var(--text);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover{
+  text-decoration: underline;
+}
+
+.meta-row{
+  display: grid;
+  gap: 10px;
+}
+
+.meta-item{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Times New Roman", serif;
+  font-size: 0.95rem;
+}
+
+.meta-icon{
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+/* Mitten */
+.recipe-desc{
+  margin: 0;
+  font-family: "Times New Roman", serif;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Höger */
+.info-right{
+  text-align: right;
+}
+
+.recipe-actions{
+  display: flex;
+  flex-direction: column;   
+  align-items: center;      
+  justify-content: center;
+  text-align: center;
+  gap: 12px;                
+}
+
+
+.rating{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 150px;
+  gap: 8px;
+}
+
+
+.stars{
+  font-size: 1.3rem;
+}
+
+/* Ikonknappar */
+.actions{
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.action-btn{
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.action-icon{
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.action-btn span{
+  font-family: "Times New Roman", serif;
+  font-size: 0.9rem;
+  color: var(--buttons-red); 
+}
+
+/* Hover-lite */
+.action-btn:hover .action-icon{
+  transform: scale(1.05);
+}
+.action-icon{
+  transition: transform 0.15s ease;
+}
+
+/* ===== Receptsida: ingredienser / gör så här / bilder ===== */
+.recipe-steps{
+  max-width: var(--container);
+  margin: 24px auto 60px;
+  padding: 0 var(--pad-x);
+
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 0.9fr; 
+  gap: 40px;
+  align-items: start;
+}
+
+.pill-title{
+  display: inline-block;
+  background: var(--buttons-softred);
+  border-radius: 6px; 
+  padding: 8px 12px;
+  margin: 0 0 14px 0;
+
+  font-family: "Adamina", serif;
+  font-weight: 400;
+}
+
+.ingredient-list{
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px 0;
+  margin-top: 35px;
+  text-align: left;
+}
+
+.ingredient-list li{
+  margin: 10px 0;
+}
+
+.ingredient-list input{
+  margin-right: 10px;
+}
+
+.foodlink{
+  font-size: 0.9rem;
+  margin: 14px 0 18px 0;
+}
+
+.ingredient-image{
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+  margin-top: 10px;
+}
+
+.step-list{
+  list-style: none;
+  margin: 0;
+  margin-top: 45px;
+  padding-left: 0;
+}
+
+.step-list li{
+  margin-bottom:85px;
+  line-height: 1.45;
+}
+
+.step-image-list{
+  display: grid;
+  gap: 14px;
+
+}
+
+.step-image-list img{
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  background: #d9d9d9;
+  display: block;
+}
+
+/* Video */
+
+.video-section{
+  max-width: var(--container);
+  margin: 40px auto;
+  padding: 0 var(--pad-x);
+  text-align: center;
+}
+
+.video-section p{
+  font-family: "Times New Roman", serif;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Själva videon */
+.video-section video{
+  width: 100%;
+  max-width: 600px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* ===============================
+   OM OSS
+   =============================== */
+
+main.about{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x) 48px;
+}
+
+/* RÖDA BANDET */
+.about-hero{
+  background: var(--buttons-softred);
+  text-align: center;
+  padding: 10px 0;
+
+  /* gör bandet fullbrett */
+  margin-left: -24px;
+  margin-right: -24px;
+  width: calc(100% + 48px);
+}
+
+.about-hero h1{
+  margin: 0;
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+/* Introtext */
+.about-intro{
+  text-align: center;
+  max-width: 1200px;
+  margin: 20px auto 40px auto;
+}
+
+.about-intro p{
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+/* GRID */
+.about-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.about-item{
+  text-align: center;
+}
+
+/* Rubrik OVANFÖR rutan */
+.about-item h3{
+  margin: 0 0 12px 0;
+  font-family: "Adamina", serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+
+/* Själva rutan */
+.about-card{
+  background: var(--buttons-softred);
+  border-radius: var(--radius-md);
+  min-height: 260px;
+  padding: 18px;
+}
+
+.about-card p{
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.contact{
+  max-width: var(--container);
+  margin: 40px auto;
+  padding: 0 var(--pad-x);
+}
+
+.contact h2{
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.contact p{
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.contact-form{
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--recipecard-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.form-row{
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-row label{
+  font-family: "Adamina", serif;
+}
+
+.contact-form input,
+.contact-form textarea{
+  font-family: "Times New Roman", serif;
+  font-size: 1rem;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.contact-form textarea{
+  resize: vertical;
+}
+
+.btn{
+  display: inline-block;
+  border: 1px solid var(--border);
+  background: var(--buttons-softred);
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Adamina", serif;
+}
+
+.btn:hover{
+  background: var(--buttons-red);
+  color: #fff;
+}
+
+
+/* ===============================
+   Bröd-sida (receptlista + filter)
+   =============================== */
+
+/* Röd rubrikbar */
+.page-hero{
+  background: var(--buttons-softred);
+  text-align: center;
+  padding: 0px 0;
+}
+
+.page-hero h1{
+  margin: 0;
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+}
+
+.page-subtitle{
+  text-align: center;
+  margin: 10px 0 24px;
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* 2 kolumner: lista + filter */
+.bread-layout{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 20px var(--pad-x);
+
+  display: grid;
+  grid-template-columns: 1fr 260px; /* vänster + höger */
+  gap: 32px;
+  align-items: start;
+}
+
+/* Rad ovanför listan: "4 recept" + Filtrera */
+.bread-toprow{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin:0px 0;
+  margin-left: 30px;
+}
+
+.filter-open{
+  display: none; /* visas bara på mobil */
+  font-family: "Adamina", serif;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-icon{
+  width: 18px;
+  height: 18px;
+}
+
+.result-count{
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+}
+
+/* receptkort */
+.recipe-row{
+  background: var(--recipecard-bg);
+  border-radius: 6px;
+  padding: 18px 18px;
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.recipe-title{
+  margin: 0 0 10px;
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 2rem;
+}
+
+.recipe-meta{
+  display: flex;
+  align-items: center;   
+  gap: 8px;              
+  margin: 6px 0;
+}
+
+.meta-icon{
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.allergy{
+  color: var(--buttons-red);
+}
+
+/* grå bildruta */
+.recipe-thumb{
+  background: #d9d9d9;
+  border-radius: 3px;
+  min-height: 95px;
+}
+
+/* Filterpanel */
+.filter-panel{
+  background: #efefef;
+  padding:18px;
+  border-radius: 6px;
+}
+
+.filter-title{
+  margin: 0 0 12px;
+  text-align: center;
+  font-family: "Adamina", serif;
+  font-weight: 400;
+}
+
+.filter-section{
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 10px 0 8px;
+  font-family: "Adamina", serif;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.filter-section.collapsed{
+  padding-top: 16px;
+  border-top: 1px solid #cfcfcf;
+}
+
+.filter-item{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 7px 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 0.95rem;
+}
+
+.filter-item input{
+  width: 16px;
+  height: 16px;
+}
+
+/* ===============================
+   MAT- OCH BAKTIPS
+   =============================== */
+/* Hero-bandet (röda bandet med rubrik) */
+.advise-hero{
+  background: var(--buttons-softred);
+  text-align: center;
+  padding: 10px 0;
+}
+
+.advise-hero h1{
+  margin: 0;
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+/* Introtext */
+.advise-intro{
+  text-align: center;
+  max-width: 1200px;
+  margin: 20px auto 40px auto;
+}
+
+.advise-intro p{
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+/* Måttomvandlingstabell */
+
+.conversion-table-section{
+  max-width: var(--container);
+  margin: 40px auto;
+  padding: 0 var(--pad-x);
+}
+
+.table-title{
+  font-family: "Abril Fatface", serif;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.conversion-table{
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.conversion-table th,
+.conversion-table td{
+  padding: 12px 16px;
+  text-align: left;
+  font-family: "Times New Roman", serif;
+}
+
+.conversion-table th{
+  background: var(--recipecard-bg);
+  font-family: "Adamina", serif;
+}
+
+.conversion-table tr:nth-child(even){
+  background: #fafafa;
+}
+
+
+/* ===============================
+   UNDER PRODUKTION
+   =============================== */
+/* Hero-bandet (röda bandet med rubrik) */
+.production-hero{
+  background: var(--buttons-softred);
+  text-align: center;
+  padding: 10px 0;
+}
+
+.production-hero h1{
+  margin: 0;
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+/* Introtext */
+.production-intro{
+   text-align: center;
+  max-width: 1200px;
+  margin: 20px auto 40px auto;
+}
+
+.production-intro p{
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+
+/* ===============================
+   Knappar (generella)
+   =============================== */
+
+.btn {
+  background-color: var(--buttons-softred);
+  border: 1px solid var(--buttons-red);
+  color: var(--text);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--buttons-red);
+  color: #fff;
+}
+
+/* ===============================
+   Footer
+   =============================== */
+
+.site-footer {
+  background-color: var(--footer-bg);   /* #666 */
+  color: var(--footer-text);            /* #fff */
+  padding: 28px 0;
+  font-size: 0.95rem;
+}
+
+.site-footer a {
+  color: var(--footer-icon);            /* #FFE8C3 */
+  text-decoration: none;
+}
+
+.footer-inner{padding: 0 60px;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.footer-right{
+  text-align: right;
+}
+
+.social-list{
+  list-style: none;
+  margin: 10px 0 0 0;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.social-list img{
+  width: 52px;
+  height: 52px;
+  background: var(--footer-icon);
+  padding: 8px;
+  border-radius: 10px;
+  display: block;
+}
+
+.footer-copy{
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+.footer-title{
+  font-weight: 700;
+  margin: 0 0 10px 0;
+}
+
+.footer-center{
+  text-align: center;
+}
+
+.footer-left{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.footer-tagline{
+  max-width: 36ch;
+  line-height: 1.5;
+}
+
+/* ===============================
+   Responsivitet (mobil)
+   =============================== */
+/* HEADER OCH FOOTER*/
+
+@media (max-width: 768px) {
+
+  /* Visa menyknappen */
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px var(--pad-x);
+  }
+
+  /* Göm hela navmenyn */
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav{
+    position: fixed;          /* ligger ovanpå sidan */
+    top: 80px;                /* justera efter headerns höjd */
+    left: 0;
+    width: 35%;
+    background: var(--footer-icon);
+    border-top: 1px solid var(--border);
+
+    display: none;            /* gömd tills man klickar */
+    z-index: 2000;
+    padding: 10px 5px;
+  }
+
+}
+
+/* Desktop: göm menyknappen */
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-nav.nav-open {
+    display: block;
+  }
+
+  .site-nav > ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .site-nav > ul {
+    display: block; 
+    padding: 0;        
+  }
+
+  .site-nav > ul > li > a{
+    font-size: 1rem;   /* ändra till det som känns bra */
+  }
+
+
+  .site-nav > ul > li {
+    margin: 10px 0;
+  }
+
+  /* undermeny: dold som standard på mobil */
+  .submenu {
+    display: none;
+    position: static;   /* viktigt: annars kan absolut-position stöka på mobil */
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+
+  /* när vi öppnar */
+  .has-submenu.submenu-open .submenu {
+    display: block;
+  }
+
+  /* när menyn är öppen */
+  .site-nav.open{
+    display: block;
+  }
+  .submenu a{
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .header-inner{
+    display: grid;
+    grid-template-columns: 44px 1fr 44px; /* vänster knapp, logga, höger knapp */
+    align-items: center;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  /* Loggan i mitten */
+  .logo{
+    justify-self: center;
+  }
+
+  .logo img{
+    width: 140px;      /* justera efter smak */
+    height: auto;
+    display: block;
+  }
+
+  /* Sök-formen blir bara en ikon till höger */
+  .search{
+    justify-self: end;
+    margin: 0;
+  }
+
+  .search input{
+    display: none; /* göm sökfältet i mobil */
+  }
+
+  .search button{
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    padding: 0;
+  }
+
+  .search button img{
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  /* Hover bara på enheter med riktig hover (dator/mus) */
+@media (hover: hover) and (pointer: fine) {
+  .search button:hover {
+    background-color: var(--buttons-red);
+    color: #fff;
+  }
+}
+
+  /* Menyknappen uppe till vänster */
+  .menu-toggle{
+    background-color: var(--buttons-softred);
+    outline: none;
+    border: none;
+    position: static;  /* så den hamnar i flödet */
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 768px){
+
+  .social-list{
+    flex-direction: column;   /* staplar ikonerna */
+    align-items: flex-end;    /* håller dem till höger (valfritt) */
+    gap: 10px;
+  }
+
+}
+
+/* STARTSIDAN */
+@media (max-width: 768px){
+  .cards-grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* BAKVERK */
+@media (max-width: 768px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* BRÖD */
+
+@media (max-width: 768px){
+
+  /* Layouten på sidan: bara listan syns, filter göms (öppnas via knapp sen) */
+  .bread-layout{
+    display: block;
+  }
+
+  .filter-panel{
+    display: none;
+  }
+
+  /* Rad: text + bild sida vid sida */
+  .recipe-row{
+    display: grid;
+    grid-template-columns: 1fr 120px;  /* text + liten bild */
+    gap: 12px;
+    align-items: start;
+    padding: 12px;
+  }
+
+  .recipe-thumb{
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-md);
+  }
+
+  /* Rubriken lite mindre än desktop men fortfarande tydlig */
+  .recipe-title{
+    font-size: 1.6rem;
+    margin: 0 0 6px 0;
+  }
+
+  /* Meta-rader: ikon + text på samma rad */
+  .recipe-meta{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+    line-height: 1.3;
+  }
+
+  .meta-icon{
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+
+  /* Allergitext: får brytas snyggt */
+  .allergy{
+    display: inline;
+    line-height: 1.3;
+  }
+
+  /* Översta raden “45 recept” + Filtrera-knapp */
+  .result-count{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 10px 0;
+  }
+
+/* Mobil-filter: göm panelen som default */
+@media (max-width: 768px){
+
+  /* Visa filtrera-knappen på mobil */
+  .filter-open{
+    display: inline-flex;
+  }
+
+  /* Layouten blir 1 kolumn på mobil */
+  .bread-layout{
+    display: block;
+  }
+
+  /* Filterpanelen blir en popup */
+  .filter-panel{
+    display: none;               /* stängd tills toggle */
+    position: fixed;
+    top: 140px;                  /* justera efter din header */
+    right: 16px;
+    width: min(320px, 90vw);
+    background: var(--buttons-softred);
+    border: 1px solid var(--border);
+    border-radius: 12px;         /* mindre rundade hörn */
+    padding: 14px;
+    z-index: 9999;
+  }
+
+  /* När checkboxen är ikryssad -> visa panel */
+  #filter-toggle:checked ~ .bread-layout .filter-panel{
+    display: block;
+  }
+
+  /* En dimmad bakgrund bakom (valfritt men snyggt) */
+  #filter-toggle:checked ~ .filter-backdrop{
+    display: block;
+  }
+
+  .filter-backdrop{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    z-index: 9998;
+    display: none;
+  }
+
+  #filter-toggle:checked ~ .filter-backdrop{
+    display: block;
+  }
+}
+}
+
+/* OM OSS */  
+@media (max-width: 600px){
+  .about-grid{
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .about-hero h1{ font-size: 1.8rem; }
+  .about-card{ min-height: 150px; }
+}
+
+/* MAT- OCH BAKTIPS*/
+@media (max-width: 600px){
+  .conversion-table th,
+  .conversion-table td{
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* COOKIES */
+
+
+@media (max-width: 700px){
+
+  /* Hero-bild höjd i mobil */
+  .recipe-hero img{
+    height: 260px;
+  }
+
+  /* Infobaren: 2 kolumner som i prototypen */
+  .recipe-infobar{
+    max-width: 100%;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    align-items: start;
+  }
+
+  /* Beskrivningen direkt under bilden (full bredd) */
+  .info-middle{
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .recipe-desc{
+    text-align: center;
+    margin: 0;
+  }
+
+  /* Breadcrumb vänster */
+  .info-left{
+    grid-column: 1 / 2;
+    order: 2;
+  }
+
+  /* Betyg till höger (längre åt höger) */
+  .info-right{
+    grid-column: 2 / 3;
+    order: 3;
+    text-align: right;
+  }
+  .rating{
+    justify-content: flex-end;
+    margin-left: 0;       /* viktigt: ta bort din desktop-offset */
+  }
+
+  /* Meta (tid/mängd) under breadcrumb – full bredd */
+  .meta-row{
+    margin-top: 8px;
+  }
+  .meta-item{
+    font-size: 0.95rem;
+  }
+
+  /* Actions (ladda ned / skriv ut / kopiera) synliga och på rad längst ner */
+  .actions{
+    grid-column: 1 / -1;
+    order: 4;
+    justify-content: center;
+    gap: 26px;
+    margin-top: 10px;
+  }
+  .action-icon{
+    width: 30px;
+    height: 30px;
+  }
+  .action-btn span{
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 700px){
+  .recipe-hero img{ height: 300px; }
+
+  .recipe-infobar{
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .recipe-desc{ text-align: left; }
+
+  .info-right{ text-align: left; }
+
+  .rating{ justify-content: flex-start; }
+
+  .actions{ justify-content: flex-start; }
+}
+
+  /* ===============================
+     Ingredienser-sektionen: bild bredvid listan
+     =============================== */
+
+  .recipe-steps{
+    padding: 0 16px;
+    margin: 18px 0 30px;
+    display: grid;
+    grid-template-columns: 1fr; /* allt staplas */
+    gap: 18px;
+  }
+
+  /* vänster sida = text */
+.recipe-col.ingredients .ingredients-content{
+  flex: 1;
+}
+
+/* rubrik */
+.recipe-col.ingredients .pill-title{
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* lista */
+.ingredient-list{
+  margin: 0 0 10px 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* bild */
+.ingredient-image{
+  display: none;
+}
+
+ /* Hela stegsektionen staplas */
+  .recipe-steps{
+    max-width: 100%;
+    padding: 0 16px;
+    margin: 20px 0 30px;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  /* Gör så här – texten */
+  .recipe-col.method{
+    order: 1;
+  }
+
+  .step-list{
+    display: block;
+  }
+
+  .step-list li{
+    margin-bottom: 18px;   /* lagom avstånd mellan steg */
+    line-height: 1.4;
+  }
+
+  /* Bilder steg för steg – UNDER texten */
+  .recipe-col.step-images{
+    order: 2;
+  }
+
+  .step-image-list{
+    display: grid;
+    gap: 14px;
+  }
+
+  .step-image-list img{
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+}
+
+/* UTSKRIFT */
+@media print {
+
+  nav, footer,
+  .site-nav, .menu-toggle, .search,
+  .breadcrumb,
+  .actions, .rating,
+  .video-section,
+  button {
+    display: none !important;
+  }
+
+  /* Gör allt svartvitt och utan effekter */
+  * {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  /* Behåll titel + recept */
+  .cookies-hero-bar h1 {
+    font-size: 20pt;
+    text-align: center;
+  }
+
+  /* behåll hero-bilden */
+  .recipe-hero img {
+    max-height: 280px;
+    height: auto !important;
+    page-break-inside: avoid;
+  }
+
+  .pill-title {
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 0 6pt 0 !important;
+    font-weight: bold;
+  }
+
+  /* Döljer extra bilder*/
+  .ingredient-image{
+    display: none !important;
+  }
+
+  /* Skriv ut URL efter externa länkar */
+  a[href^="http"]:after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+  }
+
+  /* Lägg "Gör så här" + "Bilder steg för steg" bredvid varandra i utskrift */
+.recipe-steps{
+  display: grid !important;
+  grid-template-columns: 1.6fr 1fr;  /* text större, bilder mindre */
+  gap: 18pt;
+  align-items: start;
+}
+
+/* Ingredienser tar hela bredden överst */
+.recipe-col.ingredients{
+  grid-column: 1 / -1;
+  margin-bottom: 14pt;
+}
+
+/* Stegtext vänster */
+.recipe-col.method{
+  grid-column: 1 / 2;
+}
+
+/* Stegbilder höger */
+.recipe-col.step-images{
+  grid-column: 2 / 3;
+}
+
+/* Bilderna ska vara lagom stora */
+.step-image-list img{
+  width: 100% !important;
+  height: auto !important;
+  max-height: 90pt;          
+  object-fit: cover;
+  page-break-inside: avoid;
+  margin-bottom: 8pt;
+}
+
+.step-list li{
+  margin-bottom: 24pt !important;
+}
+}
+
+@media (max-width: 600px) {
+
+  #accordion .ui-accordion-header {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+
+  #accordion .ui-accordion-content {
+    font-size: 0.95rem;
+  }
+
+}
+/* ===============================
+    JAVASCRIPT
+     =============================== */
+
+/* Göra ett recept glutenfritt */
+.glutenfree-controls{
+  margin: 10px 0 14px;
+}
+
+#gfBtn{
+  background: var(--footer-icon);
+  color: var(--text);
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Times New Roman", serif;
+}
+
+#gfBtn:hover{
+  filter: brightness(0.95);
+}
+
+.gf-msg{
+  margin: 10px 0 0 0;
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+  color: var(--buttons-red);
+}
+
+/* FAQ / VANLIGA FRÅGOR */
+.faq {
+  max-width: var(--container);
+  margin: 40px auto;
+  padding: 0 var(--pad-x);
+}
+
+.faq h1 {
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+#accordion {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+#accordion .ui-accordion-header {
+  background: var(--buttons-softred);
+  color: var(--text);
+  border: none;
+  padding: 14px 16px;
+  font-family: "Adamina", serif;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+ 
+#accordion .ui-accordion-header:hover {
+  background: #e58b89; 
+}
+
+#accordion .ui-accordion-header.ui-state-active {
+  background: var(--buttons-red);
+  color: #fff;
+}
+
+#accordion .ui-accordion-content {
+  background: #fff;
+  border-top: 1px solid var(--border-soft);
+  padding: 14px 16px;
+  font-family: "Times New Roman", serif;
+  line-height: 1.5;
+}
+
+/* Dölja/Visa steg för steg bilder */
+.toggle-images-btn {
+  display: inline-block;
+  margin: 0 0 14px 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--footer-icon);
+  cursor: pointer;
+  font-family: "Times New Roman", serif;
+  font-size: 13px;
+}
