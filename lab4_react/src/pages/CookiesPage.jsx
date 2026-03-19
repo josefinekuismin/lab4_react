@@ -1,4 +1,5 @@
 import React, { Component } from "react";
+import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
@@ -41,7 +42,7 @@ class CookiesPage extends Component {
           <div className="recipe-infobar">
             <div className="info-left">
               <nav className="breadcrumb" aria-label="Brödsmulor">
-                <a href="index.html">Startsida</a>
+                <Link to="/">Startsida</Link>
                 <span>/</span>
                 <span>Chocolate Chip Cookies</span>
               </nav>
